@@ -1,11 +1,10 @@
-import express from 'express';
-import morgan from 'morgan';
 import { config } from 'dotenv';
-import mongoose from 'mongoose';
-
 config({ path: `.env.${process.env.NODE_ENV || 'development'}` });
 
+import express from 'express';
+import morgan from 'morgan';
 import tourRouter from './routes/tour.routes.js';
+import { connectToDatabase } from './config/mongodb.js';
 
 const app = express();
 
@@ -19,8 +18,6 @@ app.use('/api/v1/tours', tourRouter);
 // SERVER
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
-  console.log(`Detours API running on http://localhost:${port}`);
-  mongoose
-    .connect(process.env.MONGO_URI)
-    .then((con) => console.log('Connected to mongodb'));
+  console.log(`[SERVER] Detours API running on http://localhost:${port}`);
+  connectToDatabase();
 });
